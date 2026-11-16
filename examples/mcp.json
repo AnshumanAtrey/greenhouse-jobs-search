@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "greenhouse-jobs-search": {
+      "url": "https://mcp.apify.com?tools=anshumanatrey/greenhouse-jobs-search",
+      "headers": {
+        "Authorization": "Bearer <YOUR_APIFY_TOKEN>"
+      }
+    }
+  }
+}
