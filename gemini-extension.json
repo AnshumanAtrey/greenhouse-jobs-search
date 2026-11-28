@@ -1,0 +1,21 @@
+{
+  "name": "greenhouse-jobs-search",
+  "version": "1.0.0",
+  "description": "Search every company on Greenhouse at once: job titles, salary ranges, locations, remote work and posting dates. Live, no login or Greenhouse API key.",
+  "mcpServers": {
+    "greenhouse-jobs-search": {
+      "httpUrl": "https://mcp.apify.com?tools=anshumanatrey/greenhouse-jobs-search",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      }
+    }
+  },
+  "settings": [
+    {
+      "name": "Apify API token",
+      "envVar": "APIFY_TOKEN",
+      "sensitive": true,
+      "description": "From Apify Console, Settings, API & Integrations. Runs bill to this account."
+    }
+  ]
+}
