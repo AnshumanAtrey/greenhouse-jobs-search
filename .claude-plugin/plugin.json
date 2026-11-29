@@ -1,0 +1,13 @@
+{
+  "name": "greenhouse-jobs-search",
+  "displayName": "Greenhouse Jobs Scraper & API - All Companies, Last 24 Hours",
+  "description": "Search every company on Greenhouse at once: job titles, salary ranges, locations, remote work and posting dates. Live, no login or Greenhouse API key.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Anshuman Atrey",
+    "url": "https://apify.com/anshumanatrey"
+  },
+  "homepage": "https://apify.com/anshumanatrey/greenhouse-jobs-search",
+  "repository": "https://github.com/AnshumanAtrey/greenhouse-jobs-search",
+  "license": "MIT"
+}

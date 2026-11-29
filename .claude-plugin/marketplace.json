@@ -1,0 +1,14 @@
+{
+  "name": "greenhouse-jobs-search",
+  "owner": {
+    "name": "Anshuman Atrey",
+    "url": "https://apify.com/anshumanatrey"
+  },
+  "plugins": [
+    {
+      "name": "greenhouse-jobs-search",
+      "source": "./",
+      "description": "Search every company on Greenhouse at once: job titles, salary ranges, locations, remote work and posting dates. Live, no login or Greenhouse API key."
+    }
+  ]
+}

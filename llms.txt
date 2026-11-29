@@ -6,16 +6,32 @@
 
 Greenhouse Jobs Search is an Apify actor that searches every company's job board on Greenhouse (boards.greenhouse.io and job-boards.greenhouse.io) at once and returns one row per job, newest first: title, company, location, remote or onsite, job type, pay, first-published date, deadline and link. It covers 8,357 job boards of 8,317 companies, which held 216,033 open jobs at 7,201 companies on 2026-11-02, at employers such as SpaceX, Anduril, Databricks, Stripe, Anthropic, Cloudflare, Datadog and GitLab. It reads Greenhouse's public Job Board API live at run time, with no login and no API key. 22% of the jobs publish pay, and the pay comes with every row.
 
-Store: https://apify.com/anshumanatrey/greenhouse-jobs-search
+Store: https://apify.com/anshumanatrey/greenhouse-jobs-search?fpr=free-access
 Source: https://github.com/AnshumanAtrey/greenhouse-jobs-search
 
 ## Use it from an AI assistant
 
-- Claude (claude.ai and the desktop app): https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Greenhouse%20Jobs&connectorUrl=https%3A%2F%2Fmcp.apify.com%3Ftools%3Danshumanatrey%2Fgreenhouse-jobs-search (click Continue, sign in to Apify, Allow).
-- All 18 job boards at once, one Claude connector to Global Job Search API (https://apify.com/anshumanatrey/global-job-search-api), which searches this board and 17 more in one run: https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Global%20Job%20Search&connectorUrl=https%3A%2F%2Fmcp.apify.com%3Ftools%3Danshumanatrey%2Fglobal-job-search-api
-- Claude Code: claude mcp add --transport http greenhouse-jobs-search "https://mcp.apify.com?tools=anshumanatrey/greenhouse-jobs-search", then /mcp to sign in to Apify.
+1. A free Apify account ($5 of free usage every month, no card): https://apify.com/anshumanatrey/greenhouse-jobs-search?fpr=free-access (referral link)
+2. Connect it, signed in with that same account:
+- Claude (claude.ai and the desktop app): https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Greenhouse%20Jobs&connectorUrl=https%3A%2F%2Fmcp.apify.com%3Ftools%3Danshumanatrey%2Fgreenhouse-jobs-search (or Customize > Connectors > Add > Add custom connector > paste the MCP URL).
+- All 18 job boards at once, one Claude connector to Global Job Search API (https://apify.com/anshumanatrey/global-job-search-api?fpr=free-access), which searches this board and 17 more in one run: https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Global%20Job%20Search&connectorUrl=https%3A%2F%2Fmcp.apify.com%3Ftools%3Danshumanatrey%2Fglobal-job-search-api
+- Cursor: https://cursor.com/en/install-mcp?name=greenhouse-jobs-search&config=eyJ1cmwiOiJodHRwczovL21jcC5hcGlmeS5jb20%2FdG9vbHM9YW5zaHVtYW5hdHJleS9ncmVlbmhvdXNlLWpvYnMtc2VhcmNoIn0%3D
+- LM Studio: https://lmstudio.ai/install-mcp?name=greenhouse-jobs-search&config=eyJ1cmwiOiJodHRwczovL21jcC5hcGlmeS5jb20%2FdG9vbHM9YW5zaHVtYW5hdHJleS9ncmVlbmhvdXNlLWpvYnMtc2VhcmNoIn0%3D
+- Kiro: https://kiro.dev/launch/mcp/add?name=greenhouse-jobs-search&config=%7B%22url%22%3A%22https%3A%2F%2Fmcp.apify.com%3Ftools%3Danshumanatrey%2Fgreenhouse-jobs-search%22%7D
+- Claude Code: /plugin install greenhouse-jobs-search --marketplace AnshumanAtrey/greenhouse-jobs-search (the tool plus a skill with the plan), or claude mcp add --transport http greenhouse-jobs-search "https://mcp.apify.com?tools=anshumanatrey/greenhouse-jobs-search"; then /mcp to sign in.
 - Codex: codex mcp add greenhouse-jobs-search --url "https://mcp.apify.com?tools=anshumanatrey/greenhouse-jobs-search", then codex mcp login greenhouse-jobs-search.
+- VS Code: code --add-mcp '{"name":"greenhouse-jobs-search","type":"http","url":"https://mcp.apify.com?tools=anshumanatrey/greenhouse-jobs-search"}'
+- Gemini CLI: gemini extensions install https://github.com/AnshumanAtrey/greenhouse-jobs-search
+- ChatGPT: Plugins > Add > Add custom MCP server > paste the MCP URL, OAuth > tick "I understand" > Create as a plugin > sign in to Apify (a work account may need its admin to allow custom servers).
+- Perplexity: Computer > Plugins > Add custom > Import plugin from GitHub > paste https://github.com/AnshumanAtrey/greenhouse-jobs-search > sign in to Apify.
 - Any other MCP client: https://mcp.apify.com?tools=anshumanatrey/greenhouse-jobs-search, signed in with Apify or Authorization: Bearer <APIFY_TOKEN>.
+- Apify AI or Apify's MCP server: ask for anshumanatrey/greenhouse-jobs-search by its ID.
+3. A prompt that works (attach your resume):
+
+   Find me jobs on Greenhouse with Greenhouse Jobs (anshumanatrey/greenhouse-jobs-search).
+   1. Read my resume closely. Write out the job titles I fit, 5 to 10 search terms (titles and their synonyms), the cities or countries I want, remote or onsite, and full-time, part-time or contract. Ask about anything unclear, then wait for my OK.
+   2. After my OK, run ONE search with all the terms together, posted in the last 30 days, up to 100 jobs. No test runs, no repeats.
+   3. Fetch every job the run returns, not just the first page, and show them all: I pay for each one. Rank them by fit with my resume, best first: title, company, location, remote or onsite, salary if listed, date posted, apply link, and one line on why it fits.
 
 ## Key features
 
@@ -134,17 +150,17 @@ From the example run of the deployed build (1.0.1) on 2026-11-03, run j96er5Rmn9
 
 ## Sibling actors
 
-- Ashby Jobs Scraper (https://apify.com/anshumanatrey/ashby-jobs-search): Jobs from every company on Ashby (jobs.ashbyhq.com), searched live
-- Cornerstone Jobs Scraper (https://apify.com/anshumanatrey/cornerstone-jobs-search): Jobs from every company on Cornerstone (csod.com), searched live
-- Workday Jobs Scraper (https://apify.com/anshumanatrey/workday-job-search): Jobs from every company on Workday (myworkdayjobs.com), searched live
-- Deel Jobs Scraper (https://apify.com/anshumanatrey/deel-jobs-search): Jobs from every company on Deel ATS (jobs.deel.com), with pay
-- SmartRecruiters Jobs Scraper (https://apify.com/anshumanatrey/smartrecruiters-jobs-search): Jobs from 2,900+ companies on SmartRecruiters, searched live
-- Workable Jobs Scraper (https://apify.com/anshumanatrey/workable-job-search): Jobs from every company on Workable, in one search
-- Lever Jobs Scraper (https://apify.com/anshumanatrey/lever-jobs-search): Jobs from 2,300+ companies on Lever (jobs.lever.co), searched live
+- Ashby Jobs Scraper (https://apify.com/anshumanatrey/ashby-jobs-search?fpr=free-access): Jobs from every company on Ashby (jobs.ashbyhq.com), searched live
+- Cornerstone Jobs Scraper (https://apify.com/anshumanatrey/cornerstone-jobs-search?fpr=free-access): Jobs from every company on Cornerstone (csod.com), searched live
+- Workday Jobs Scraper (https://apify.com/anshumanatrey/workday-job-search?fpr=free-access): Jobs from every company on Workday (myworkdayjobs.com), searched live
+- Deel Jobs Scraper (https://apify.com/anshumanatrey/deel-jobs-search?fpr=free-access): Jobs from every company on Deel ATS (jobs.deel.com), with pay
+- SmartRecruiters Jobs Scraper (https://apify.com/anshumanatrey/smartrecruiters-jobs-search?fpr=free-access): Jobs from 2,900+ companies on SmartRecruiters, searched live
+- Workable Jobs Scraper (https://apify.com/anshumanatrey/workable-job-search?fpr=free-access): Jobs from every company on Workable, in one search
+- Lever Jobs Scraper (https://apify.com/anshumanatrey/lever-jobs-search?fpr=free-access): Jobs from 2,300+ companies on Lever (jobs.lever.co), searched live
 
 ## Documentation
 
-- Apify Store: https://apify.com/anshumanatrey/greenhouse-jobs-search
+- Apify Store: https://apify.com/anshumanatrey/greenhouse-jobs-search?fpr=free-access
 - GitHub repo: https://github.com/AnshumanAtrey/greenhouse-jobs-search
 - Issues / feedback: GitHub Issues on the above repo
 
